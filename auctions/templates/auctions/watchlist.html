@@ -1,0 +1,21 @@
+{% extends "auctions/layout.html" %}
+
+{% block body %}
+
+    {% for watchlist in watchlists %}
+        <div class="card" style="margin-bottom: 2rem;">
+            <div class="card-body">
+                <p style="font-size: x-large; font-weight: 700;"> {{ watchlist.title }} </p>
+                <p> {{ watchlist.description }} </p>
+                <p><span style="font-size: large; font-weight: 700;">PRICE:</span> ${{ watchlist.price }} </p>
+                <a href="{% url 'listings' watchlist.id %}" class="btn btn-primary">View Listing</a>
+                <form action="{% url 'remove_watchlist' user.id %}" method="post" style="margin-top: 2rem;">
+                    {% csrf_token %}
+                    <button type="submit" name="remove_watchlist" value="{{watchlist.id}}" class="btn btn-primary">Remove</button>
+                </form>
+            </div>
+        </div>
+    {% empty %}
+        <div class="alert alert-info">You do not have anything in your watchlist</div>
+    {% endfor %}
+{% endblock %}

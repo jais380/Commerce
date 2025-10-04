@@ -1,0 +1,19 @@
+{% extends "auctions/layout.html" %}
+
+{% block body %}
+    <h2>All Listings in Category: {{ category_name }}</h2>
+    
+    {% for content in contents %}
+        <div class="card" style="margin-bottom: 2rem;">
+            <div class="card-body">
+                <p style="font-size: x-large; font-weight: 700;"> {{ content.title }} </p>
+                <p> {{ content.description }} </p>
+                <p><span style="font-size: large; font-weight: 700;">PRICE:</span> ${{ content.price }} </p>
+                <a href="{% url 'listings' content.id %}" class="btn btn-primary">View Listing</a>
+            </div>
+        </div>
+    {% empty %}
+        <div class="alert alert-info">No listings in this category.</div>
+    {% endfor %}
+
+{% endblock %}

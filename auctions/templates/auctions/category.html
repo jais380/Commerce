@@ -1,0 +1,18 @@
+{% extends 'auctions/layout.html' %}
+
+{% block body %}
+
+    <h2>Categories</h2>
+
+    {% for category in categories %}
+        
+        <ul>
+            <a href="{% url 'content' category.category %}"><li>{{ category.category }} ({{ category.count }})</li></a>
+        </ul>
+    {% empty %}
+    
+        <p class="alert alert-info">No category listed</p>
+
+    {% endfor %}
+
+{% endblock %}

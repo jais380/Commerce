@@ -1,0 +1,31 @@
+{% extends "auctions/layout.html" %}
+
+{% block body %}
+    <h2>Active Listings</h2>
+
+    {% for listing in listings %}
+        <div class="card container" style="width: 70rem; margin-bottom: 3rem;">
+            <a href="{% url 'listings' listing.id %}">
+                <div class="row">
+                    <div class="col-sm-6">
+                        {% if listing.image %}
+                            <img class="card-img-top" src="{{ listing.image }}" alt="{{ listing.title }}" height="400px" object-fit="cover">
+                        {% else %}
+                            <div style="background-color: gray; height: 300px; display: flex; align-items: center; justify-content: center;">
+                                <span style="font-size: 45px;">NO IMAGE</span>
+                            </div>
+                        {% endif %}
+                    </div>
+                    <div class="col-sm-6" style="margin-top : 2rem;">
+                        <p style="font-size: x-large; font-weight: 700;"> {{ listing.title }} </p>
+                        <p> {{ listing.description }} </p>
+                        <p><span style="font-size: large; font-weight: 700;">PRICE:</span> ${{ listing.price }} </p>
+                        <p> {{ listing.timestamp }} </p>
+                        <p style="font-style: italic; position: absolute; bottom: 10px; right: 20px;"> Category: {{listing.category}} </p>
+                    </div>                  
+                </div>
+            </a>
+        </div>
+    {% endfor %}
+
+{% endblock %}

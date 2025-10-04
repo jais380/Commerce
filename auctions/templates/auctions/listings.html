@@ -1,0 +1,89 @@
+{% extends "auctions/layout.html" %}
+
+{% block body %}
+    <h2>Listing {{ listings.id }}</h2>
+
+    <!--Listing Section-->
+       <div class="container" style="width: 70rem; margin-bottom: 3rem;">
+                <div class="row">
+                    <div class="col-xl-12">
+                        {% if listings.image %}
+                            <img class="card-img-top" src="{{ listings.image }}" alt="{{ listings.title }}" style="height: 500px; object-fit: contain;">
+                        {% else %}
+                            <div style="background-color: gray; height: 500px; display: flex; align-items: center; justify-content: center;">
+                                <span style="font-size: 45px;">NO IMAGE</span>
+                            </div>
+                        {% endif %}
+                    </div>
+                    <div class="col-xl-12" style="margin-top : 2rem; display: flex; flex-direction: column; align-items: center;">
+                        <p style="font-size: x-large; font-weight: 700;"> {{ listings.title }} </p>
+                        <p> {{ listings.description }} </p>
+                        <p><span style="font-size: large; font-weight: 700;">PRICE:</span> ${{ listings.price }} </p>
+                        <p>Created by: {{ listings.owner }}</p>
+                        <p> {{ listings.timestamp }} </p>
+                        <p style="font-style: italic; position: absolute; top: 10px; right: 20px;"> Category: {{ listings.category }}</p>
+                        <form action="{% url 'add_watchlist' listings.id %}" method="post">
+                            {% csrf_token %}
+                            <button type="submit" name="watchlist" value="{{user.id}}">Add to watchlist</button>
+                        </form>
+                    </div>
+                </div>
+        </div>
+
+    <!--Condition for what to show when a bid is closed or open-->
+    {% if listings.status == "closed" %}
+        <div style="display: flex; flex-direction: column; align-items: center;">
+            <h1>THE BID HAS ENDED</h1>
+            {% if bids.username == user.username %}
+                <p>CONGRATULATIONS!!!! {{ bids.username }} </p> 
+                <p>You have won the bidding war {{ listings.title }} is now yours :) </p>
+            {% endif %}
+        </div>
+    {% else %}
+
+        <!--Bid section-->
+        <!---Condition for who gets to close the bid-->
+        {% if listings.owner == user.username %}
+            <div style="display: flex; justify-content: center; margin-top: 10px;">
+                <form action="{% url 'close_bid' listings.id %}" method="post">
+                    {% csrf_token %}
+                    <button class="btn btn-primary" name="status" value="closed">Close Bid</button>
+                </form>
+            </div>
+
+        {% else %}
+            <div class="container">
+            <p class="alert alert-info"> {{message}} </p>
+            <form class="form-group" action="{% url 'add_bid' listings.id %}" method="post">
+                {% csrf_token %}
+                <label for="bid">Place your Bid:</label>
+                <input id="bid" type="number" name="bid" class="form-control" required>
+                <div style="display: flex; justify-content: center; margin-top: 10px;">
+                    <button class="btn btn-primary" name="username" value="{{ user.username }}">Place Bid</button>
+                </div>
+            </form>
+        {% endif %}
+    {% endif %}
+        </div>
+
+    <!--Comment section-->
+        <div>
+            <form action="{% url 'add_comment' listings.id %}" method="post" class="form-group">
+                {% csrf_token %}
+                <label for="comment">Add comment:</label>
+                <textarea id="comment" name="comment" placeholder="Add your comments nah..." class="form-control" required></textarea>
+                <button type="submit" name="username" value="{{user.username}}" class="btn btn-primary" style="margin-top: 10px;">Submit</button>
+            </form>
+        </div>
+        <div>
+            {% for comment in comments %}
+                <div class="card" style="margin-bottom: 2rem; background-color: gainsboro;">
+                    <div class="card-body">
+                        <p style="font-style: italic; font-family: Verdana, Geneva, Tahoma, sans-serif;"> <span style="font-weight: 700; font-size: large;">{{ comment.username }}:</span> {{ comment.comment }} </p>
+                        <p style="position: absolute; bottom: 5px; right: 20px;">{{ comment.timestamp }}</p>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+
+{% endblock %}

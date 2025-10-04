@@ -1,0 +1,11 @@
+{% extends 'auctions/layout.html' %}
+
+{% block body %}
+    {% for owner in owners %}
+        {% if owner.owner == user.username %}
+            <ul>
+                <a href="{% url 'listings' owner.id %}"><li>{{ owner.title }}</li></a>
+            </ul>
+        {% endif %}
+    {% endfor %}
+{% endblock %}
